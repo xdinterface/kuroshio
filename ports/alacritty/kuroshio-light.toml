@@ -1,0 +1,47 @@
+# Kuroshio Light — Alacritty theme
+
+[colors.primary]
+background = "#eff2f8"
+foreground = "#262e44"
+dim_foreground = "#475270"
+bright_foreground = "#262e44"
+
+[colors.cursor]
+text = "#eff2f8"
+cursor = "#262e44"
+
+[colors.vi_mode_cursor]
+text = "#eff2f8"
+cursor = "#245dc2"
+
+[colors.search.matches]
+foreground = "#eff2f8"
+background = "#875c0c"
+
+[colors.search.focused_match]
+foreground = "#eff2f8"
+background = "#a6481e"
+
+[colors.selection]
+text = "#262e44"
+background = "#c5d4ee"
+
+[colors.normal]
+black = "#262e44"
+red = "#b82e47"
+green = "#306e2d"
+yellow = "#875c0c"
+blue = "#245dc2"
+magenta = "#6344bc"
+cyan = "#0c6c8e"
+white = "#d8deec"
+
+[colors.bright]
+black = "#6b7899"
+red = "#cc3b55"
+green = "#3a8237"
+yellow = "#9e6d14"
+blue = "#316dd6"
+magenta = "#7656d1"
+cyan = "#147fa3"
+white = "#eff2f8"

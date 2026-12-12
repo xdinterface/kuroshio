@@ -1,0 +1,50 @@
+[metadata]
+name = "Kuroshio Light"
+
+[colors]
+foreground = "#262e44"
+background = "#eff2f8"
+cursor_bg = "#262e44"
+cursor_border = "#262e44"
+cursor_fg = "#eff2f8"
+selection_bg = "#c5d4ee"
+selection_fg = "#262e44"
+split = "#c6cfe2"
+scrollbar_thumb = "#8894b3"
+
+ansi = [
+  "#262e44",
+  "#b82e47",
+  "#306e2d",
+  "#875c0c",
+  "#245dc2",
+  "#6344bc",
+  "#0c6c8e",
+  "#d8deec",
+]
+
+brights = [
+  "#6b7899",
+  "#cc3b55",
+  "#3a8237",
+  "#9e6d14",
+  "#316dd6",
+  "#7656d1",
+  "#147fa3",
+  "#eff2f8",
+]
+
+[colors.tab_bar]
+background = "#e3e7f2"
+
+[colors.tab_bar.active_tab]
+bg_color = "#245dc2"
+fg_color = "#eff2f8"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#e6eaf5"
+fg_color = "#475270"
+
+[colors.tab_bar.new_tab]
+bg_color = "#e3e7f2"
+fg_color = "#245dc2"

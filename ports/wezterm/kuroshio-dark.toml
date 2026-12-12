@@ -1,0 +1,50 @@
+[metadata]
+name = "Kuroshio Dark"
+
+[colors]
+foreground = "#c9d3ee"
+background = "#161925"
+cursor_bg = "#c9d3ee"
+cursor_border = "#c9d3ee"
+cursor_fg = "#161925"
+selection_bg = "#2c3b5e"
+selection_fg = "#c9d3ee"
+split = "#313a55"
+scrollbar_thumb = "#404a69"
+
+ansi = [
+  "#11131e",
+  "#f06f85",
+  "#9ad67d",
+  "#ebbd72",
+  "#77b0ff",
+  "#b594f6",
+  "#78d2f2",
+  "#9ba7c8",
+]
+
+brights = [
+  "#404a69",
+  "#f58598",
+  "#aae08f",
+  "#f2ca88",
+  "#8fc0ff",
+  "#c6a8fa",
+  "#8fddfa",
+  "#c9d3ee",
+]
+
+[colors.tab_bar]
+background = "#11131e"
+
+[colors.tab_bar.active_tab]
+bg_color = "#77b0ff"
+fg_color = "#11131e"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#1d2233"
+fg_color = "#9ba7c8"
+
+[colors.tab_bar.new_tab]
+bg_color = "#11131e"
+fg_color = "#77b0ff"

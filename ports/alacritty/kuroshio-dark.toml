@@ -1,0 +1,47 @@
+# Kuroshio Dark — Alacritty theme
+
+[colors.primary]
+background = "#161925"
+foreground = "#c9d3ee"
+dim_foreground = "#9ba7c8"
+bright_foreground = "#c9d3ee"
+
+[colors.cursor]
+text = "#161925"
+cursor = "#c9d3ee"
+
+[colors.vi_mode_cursor]
+text = "#161925"
+cursor = "#77b0ff"
+
+[colors.search.matches]
+foreground = "#161925"
+background = "#ebbd72"
+
+[colors.search.focused_match]
+foreground = "#161925"
+background = "#ed9564"
+
+[colors.selection]
+text = "#c9d3ee"
+background = "#2c3b5e"
+
+[colors.normal]
+black = "#11131e"
+red = "#f06f85"
+green = "#9ad67d"
+yellow = "#ebbd72"
+blue = "#77b0ff"
+magenta = "#b594f6"
+cyan = "#78d2f2"
+white = "#9ba7c8"
+
+[colors.bright]
+black = "#404a69"
+red = "#f58598"
+green = "#aae08f"
+yellow = "#f2ca88"
+blue = "#8fc0ff"
+magenta = "#c6a8fa"
+cyan = "#8fddfa"
+white = "#c9d3ee"

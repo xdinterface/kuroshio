@@ -1,0 +1,28 @@
+{
+  "name": "kuroshio",
+  "displayName": "Kuroshio",
+  "description": "A balanced blue-indigo dark and light color scheme inspired by Tokyo Night, Night Owl, and Nord.",
+  "version": "0.1.0",
+  "publisher": "kuroshio",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Kuroshio Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/kuroshio-dark-color-theme.json"
+      },
+      {
+        "label": "Kuroshio Light",
+        "uiTheme": "vs",
+        "path": "./themes/kuroshio-light-color-theme.json"
+      }
+    ]
+  }
+}

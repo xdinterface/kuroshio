@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="8" viewBox="0 0 520 8" role="img" aria-label="Kuroshio palette bar">
+  <defs>
+    <clipPath id="r">
+      <rect width="520" height="8" rx="4" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect x="0"   y="0" width="43.4" height="8" fill="#161925" />
+    <rect x="43.3" y="0" width="43.4" height="8" fill="#1d2233" />
+    <rect x="86.6" y="0" width="43.4" height="8" fill="#313a55" />
+    <rect x="130" y="0" width="43.4" height="8" fill="#5d6a8c" />
+    <rect x="173.3" y="0" width="43.4" height="8" fill="#77b0ff" />
+    <rect x="216.6" y="0" width="43.4" height="8" fill="#78d2f2" />
+    <rect x="260" y="0" width="43.4" height="8" fill="#65dec8" />
+    <rect x="303.3" y="0" width="43.4" height="8" fill="#9ad67d" />
+    <rect x="346.6" y="0" width="43.4" height="8" fill="#ebbd72" />
+    <rect x="390" y="0" width="43.4" height="8" fill="#ed9564" />
+    <rect x="433.3" y="0" width="43.4" height="8" fill="#f06f85" />
+    <rect x="476.6" y="0" width="43.4" height="8" fill="#b594f6" />
+  </g>
+</svg>

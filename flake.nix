@@ -8,13 +8,42 @@
       palette = builtins.fromJSON (builtins.readFile ./palette.json);
 
       ports = {
-        noctalia = ./ports/noctalia/Kuroshio.json;
+        alacritty = {
+          dark = ./ports/alacritty/kuroshio-dark.toml;
+          light = ./ports/alacritty/kuroshio-light.toml;
+        };
+        btop = {
+          dark = ./ports/btop/kuroshio-dark.theme;
+          light = ./ports/btop/kuroshio-light.theme;
+        };
+        fzf = {
+          dark = ./ports/fzf/kuroshio-dark.sh;
+          light = ./ports/fzf/kuroshio-light.sh;
+        };
         ghostty = {
           dark = ./ports/ghostty/kuroshio-dark;
           light = ./ports/ghostty/kuroshio-light;
         };
-        zed = ./ports/zed/kuroshio.json;
+        kitty = {
+          dark = ./ports/kitty/kuroshio-dark.conf;
+          light = ./ports/kitty/kuroshio-light.conf;
+        };
         neovim = ./ports/neovim;
+        noctalia = ./ports/noctalia/Kuroshio.json;
+        starship = {
+          dark = ./ports/starship/kuroshio-dark.toml;
+          light = ./ports/starship/kuroshio-light.toml;
+        };
+        tmux = {
+          dark = ./ports/tmux/kuroshio-dark.conf;
+          light = ./ports/tmux/kuroshio-light.conf;
+        };
+        vscode = ./ports/vscode;
+        wezterm = {
+          dark = ./ports/wezterm/kuroshio-dark.toml;
+          light = ./ports/wezterm/kuroshio-light.toml;
+        };
+        zed = ./ports/zed/kuroshio.json;
       };
 
       mkVimPlugin = pkgs:

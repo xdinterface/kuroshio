@@ -1,0 +1,19 @@
+# Kuroshio Light — Starship palette
+# Add `palette = "kuroshio_light"` at the top of your starship.toml
+
+[palettes.kuroshio_light]
+bg = "#eff2f8"
+bg_dark = "#e3e7f2"
+surface = "#e6eaf5"
+border = "#c6cfe2"
+comment = "#6b7899"
+fg_dark = "#475270"
+fg = "#262e44"
+blue = "#245dc2"
+teal = "#0d7063"
+cyan = "#0c6c8e"
+violet = "#6344bc"
+green = "#306e2d"
+yellow = "#875c0c"
+orange = "#a6481e"
+red = "#b82e47"

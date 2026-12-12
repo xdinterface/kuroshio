@@ -1,0 +1,115 @@
+{
+  "name": "Kuroshio Dark",
+  "type": "dark",
+  "colors": {
+    "focusBorder": "#5a8cd9",
+    "foreground": "#c9d3ee",
+    "descriptionForeground": "#9ba7c8",
+    "errorForeground": "#f06f85",
+    "editor.background": "#161925",
+    "editor.foreground": "#c9d3ee",
+    "editor.lineHighlightBackground": "#252b40",
+    "editor.selectionBackground": "#2c3b5e",
+    "editor.findMatchBackground": "#2c3b5e",
+    "editor.findMatchHighlightBackground": "#252b40",
+    "editorCursor.foreground": "#c9d3ee",
+    "editorLineNumber.foreground": "#404a69",
+    "editorLineNumber.activeForeground": "#77b0ff",
+    "editorIndentGuide.background1": "#252b40",
+    "editorIndentGuide.activeBackground1": "#404a69",
+    "editorGutter.addedBackground": "#50ad9b",
+    "editorGutter.modifiedBackground": "#6492d6",
+    "editorGutter.deletedBackground": "#bd5d70",
+    "editorWidget.background": "#11131e",
+    "editorWidget.border": "#313a55",
+    "sideBar.background": "#11131e",
+    "sideBar.foreground": "#9ba7c8",
+    "sideBar.border": "#313a55",
+    "activityBar.background": "#0c0e17",
+    "activityBar.foreground": "#c9d3ee",
+    "activityBar.inactiveForeground": "#5d6a8c",
+    "activityBarBadge.background": "#77b0ff",
+    "activityBarBadge.foreground": "#11131e",
+    "titleBar.activeBackground": "#11131e",
+    "titleBar.activeForeground": "#c9d3ee",
+    "titleBar.inactiveBackground": "#0c0e17",
+    "titleBar.inactiveForeground": "#5d6a8c",
+    "statusBar.background": "#11131e",
+    "statusBar.foreground": "#9ba7c8",
+    "statusBar.border": "#313a55",
+    "tab.activeBackground": "#161925",
+    "tab.activeForeground": "#c9d3ee",
+    "tab.activeBorderTop": "#77b0ff",
+    "tab.inactiveBackground": "#11131e",
+    "tab.inactiveForeground": "#5d6a8c",
+    "editorGroupHeader.tabsBackground": "#11131e",
+    "panel.background": "#11131e",
+    "panel.border": "#313a55",
+    "input.background": "#1d2233",
+    "input.foreground": "#c9d3ee",
+    "input.border": "#313a55",
+    "list.activeSelectionBackground": "#2c3b5e",
+    "list.activeSelectionForeground": "#c9d3ee",
+    "list.hoverBackground": "#252b40",
+    "terminal.background": "#161925",
+    "terminal.foreground": "#c9d3ee",
+    "terminal.ansiBlack": "#11131e",
+    "terminal.ansiRed": "#f06f85",
+    "terminal.ansiGreen": "#9ad67d",
+    "terminal.ansiYellow": "#ebbd72",
+    "terminal.ansiBlue": "#77b0ff",
+    "terminal.ansiMagenta": "#b594f6",
+    "terminal.ansiCyan": "#78d2f2",
+    "terminal.ansiWhite": "#9ba7c8",
+    "terminal.ansiBrightBlack": "#404a69",
+    "terminal.ansiBrightRed": "#f58598",
+    "terminal.ansiBrightGreen": "#aae08f",
+    "terminal.ansiBrightYellow": "#f2ca88",
+    "terminal.ansiBrightBlue": "#8fc0ff",
+    "terminal.ansiBrightMagenta": "#c6a8fa",
+    "terminal.ansiBrightCyan": "#8fddfa",
+    "terminal.ansiBrightWhite": "#c9d3ee"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#5d6a8c", "fontStyle": "italic" }
+    },
+    {
+      "scope": ["keyword", "storage.type", "storage.modifier"],
+      "settings": { "foreground": "#b594f6" }
+    },
+    {
+      "scope": ["entity.name.function", "support.function", "meta.function-call"],
+      "settings": { "foreground": "#77b0ff" }
+    },
+    {
+      "scope": ["entity.name.type", "entity.name.class", "support.type", "support.class"],
+      "settings": { "foreground": "#ebbd72" }
+    },
+    {
+      "scope": ["variable.other.property", "entity.other.attribute-name", "support.type.property-name"],
+      "settings": { "foreground": "#65dec8" }
+    },
+    {
+      "scope": ["string", "punctuation.definition.string"],
+      "settings": { "foreground": "#9ad67d" }
+    },
+    {
+      "scope": ["constant.numeric", "constant.language", "constant.character"],
+      "settings": { "foreground": "#ed9564" }
+    },
+    {
+      "scope": ["keyword.operator", "punctuation.separator", "punctuation.accessor"],
+      "settings": { "foreground": "#78d2f2" }
+    },
+    {
+      "scope": ["entity.name.tag", "variable.language"],
+      "settings": { "foreground": "#f06f85" }
+    },
+    {
+      "scope": ["variable", "meta.definition.variable"],
+      "settings": { "foreground": "#c9d3ee" }
+    }
+  ]
+}
