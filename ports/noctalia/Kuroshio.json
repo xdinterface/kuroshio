@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "base": "Kuroshio",
+  "dark": {
+    "primary": "#77b0ff",
+    "on_primary": "#11131e",
+    "secondary": "#b594f6",
+    "on_secondary": "#11131e",
+    "tertiary": "#65dec8",
+    "on_tertiary": "#11131e",
+    "error": "#f06f85",
+    "on_error": "#11131e",
+    "surface": "#161925",
+    "on_surface": "#c9d3ee",
+    "surface_container": "#1d2233",
+    "on_surface_variant": "#9ba7c8",
+    "outline_variant": "#313a55",
+    "shadow": "#0c0e17",
+    "hover": "#252b40",
+    "on_hover": "#c9d3ee",
+    "terminal": {
+      "background": "#161925",
+      "foreground": "#c9d3ee",
+      "cursor": "#c9d3ee",
+      "cursor_text": "#161925",
+      "selection_bg": "#2c3b5e",
+      "selection_fg": "#c9d3ee",
+      "normal": {
+        "black": "#11131e",
+        "red": "#f06f85",
+        "green": "#9ad67d",
+        "yellow": "#ebbd72",
+        "blue": "#77b0ff",
+        "magenta": "#b594f6",
+        "cyan": "#78d2f2",
+        "white": "#9ba7c8"
+      },
+      "bright": {
+        "black": "#404a69",
+        "red": "#f58598",
+        "green": "#aae08f",
+        "yellow": "#f2ca88",
+        "blue": "#8fc0ff",
+        "magenta": "#c6a8fa",
+        "cyan": "#8fddfa",
+        "white": "#c9d3ee"
+      }
+    }
+  },
+  "light": {
+    "primary": "#245dc2",
+    "on_primary": "#eff2f8",
+    "secondary": "#6344bc",
+    "on_secondary": "#eff2f8",
+    "tertiary": "#0d7063",
+    "on_tertiary": "#eff2f8",
+    "error": "#b82e47",
+    "on_error": "#eff2f8",
+    "surface": "#eff2f8",
+    "on_surface": "#262e44",
+    "surface_container": "#e3e7f2",
+    "on_surface_variant": "#475270",
+    "outline_variant": "#c6cfe2",
+    "shadow": "#d8deec",
+    "hover": "#dfe5f2",
+    "on_hover": "#262e44",
+    "terminal": {
+      "background": "#eff2f8",
+      "foreground": "#262e44",
+      "cursor": "#262e44",
+      "cursor_text": "#eff2f8",
+      "selection_bg": "#c5d4ee",
+      "selection_fg": "#262e44",
+      "normal": {
+        "black": "#262e44",
+        "red": "#b82e47",
+        "green": "#306e2d",
+        "yellow": "#875c0c",
+        "blue": "#245dc2",
+        "magenta": "#6344bc",
+        "cyan": "#0c6c8e",
+        "white": "#d8deec"
+      },
+      "bright": {
+        "black": "#6b7899",
+        "red": "#cc3b55",
+        "green": "#3a8237",
+        "yellow": "#9e6d14",
+        "blue": "#316dd6",
+        "magenta": "#7656d1",
+        "cyan": "#147fa3",
+        "white": "#eff2f8"
+      }
+    }
+  }
+}

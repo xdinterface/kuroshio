@@ -1,0 +1,23 @@
+# Kuroshio Dark — Ghostty theme
+palette = 0=#11131e
+palette = 1=#f06f85
+palette = 2=#9ad67d
+palette = 3=#ebbd72
+palette = 4=#77b0ff
+palette = 5=#b594f6
+palette = 6=#78d2f2
+palette = 7=#9ba7c8
+palette = 8=#404a69
+palette = 9=#f58598
+palette = 10=#aae08f
+palette = 11=#f2ca88
+palette = 12=#8fc0ff
+palette = 13=#c6a8fa
+palette = 14=#8fddfa
+palette = 15=#c9d3ee
+background = #161925
+foreground = #c9d3ee
+cursor-color = #c9d3ee
+cursor-text = #161925
+selection-background = #2c3b5e
+selection-foreground = #c9d3ee

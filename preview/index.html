@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuroshio — Color Scheme Preview</title>
+  <style>
+    :root {
+      --bg: #161925;
+      --bg-dark: #11131e;
+      --bg-dark1: #0c0e17;
+      --surface: #1d2233;
+      --bg-highlight: #252b40;
+      --selection: #2c3b5e;
+      --border: #313a55;
+      --border-focus: #5a8cd9;
+      --gutter: #404a69;
+      --comment: #5d6a8c;
+      --fg-dark: #9ba7c8;
+      --fg: #c9d3ee;
+      --blue: #77b0ff;
+      --teal: #65dec8;
+      --cyan: #78d2f2;
+      --violet: #b594f6;
+      --green: #9ad67d;
+      --yellow: #ebbd72;
+      --orange: #ed9564;
+      --red: #f06f85;
+      --git-add: #50ad9b;
+      --git-change: #6492d6;
+      --git-delete: #bd5d70;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-dark1);
+      color: var(--fg);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 28px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .mono {
+      font-family: "FiraCode Nerd Font", "Fira Code", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-feature-settings: "liga" 1;
+    }
+
+    .container { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px;
+    }
+
+    .title-group h1 { font-size: 20px; font-weight: 650; letter-spacing: -0.02em; color: var(--fg); }
+    .title-group p { font-size: 13px; color: var(--fg-dark); margin-top: 2px; }
+
+    .switcher { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      background: var(--surface); color: var(--fg-dark); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 550; cursor: pointer; transition: all 140ms ease;
+    }
+    .btn:hover { background: var(--bg-highlight); color: var(--fg); }
+    .btn.active { background: var(--selection); color: var(--fg); border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+
+    .nvim-window {
+      background: var(--bg); border: 2px solid var(--border-focus); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .bufferline {
+      background: var(--bg-dark); border-bottom: 1px solid var(--border);
+      display: flex; align-items: stretch; font-size: 12.5px; height: 34px;
+    }
+    .buf-sidebar-title {
+      width: 230px; min-width: 230px; display: flex; align-items: center; padding: 0 14px;
+      color: var(--fg-dark); border-right: 1px solid var(--border); font-weight: 600; letter-spacing: 0.03em; font-size: 11.5px; text-transform: uppercase;
+    }
+    .buf-tab { display: flex; align-items: center; gap: 8px; padding: 0 16px; color: var(--comment); border-right: 1px solid var(--border); }
+    .buf-tab.active { background: var(--bg); color: var(--fg); border-top: 2px solid var(--blue); }
+    .buf-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); }
+
+    .nvim-body { display: grid; grid-template-columns: 230px 1fr; min-height: 410px; }
+    .explorer { background: var(--bg-dark); border-right: 1px solid var(--border); padding: 10px 0; font-size: 13px; }
+    .tree-item { padding: 3px 14px; display: flex; align-items: center; justify-content: space-between; color: var(--fg-dark); }
+    .tree-item.active { background: var(--bg-highlight); color: var(--fg); }
+    .tree-item .left { display: flex; align-items: center; gap: 7px; }
+    .indent-1 { padding-left: 28px; }
+    .indent-2 { padding-left: 44px; }
+    .dir-icon { color: var(--blue); }
+    .file-ts { color: var(--cyan); }
+    .file-nix { color: var(--blue); }
+    .file-lua { color: var(--violet); }
+    .git-m { color: var(--git-change); font-size: 11px; }
+    .git-a { color: var(--git-add); font-size: 11px; }
+
+    .editor-pane { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); }
+    .code-split { padding: 12px 0; font-size: 13px; line-height: 1.65; overflow-x: auto; }
+    .code-split + .code-split { border-left: 1px solid var(--border); }
+    .split-header {
+      padding: 0 16px 8px; margin-bottom: 6px; border-bottom: 1px solid var(--border);
+      font-size: 11.5px; color: var(--fg-dark); display: flex; justify-content: space-between;
+    }
+
+    .line { display: flex; padding: 0 14px 0 0; white-space: pre; }
+    .line.cursor { background: var(--bg-highlight); }
+    .line.selected .code-text { background: var(--selection); border-radius: 3px; }
+    .gutter {
+      width: 48px; min-width: 48px; text-align: right; padding-right: 12px; color: var(--gutter);
+      user-select: none; display: flex; justify-content: flex-end; gap: 6px;
+    }
+    .line.cursor .lnum { color: var(--blue); font-weight: 600; }
+    .sign-add { color: var(--git-add); }
+    .sign-chg { color: var(--git-change); }
+    .sign-err { color: var(--red); }
+    .sign-warn { color: var(--yellow); }
+
+    .kw { color: var(--violet); }
+    .fn { color: var(--blue); }
+    .prop { color: var(--teal); }
+    .type { color: var(--yellow); }
+    .str { color: var(--green); }
+    .num { color: var(--orange); }
+    .op { color: var(--cyan); }
+    .cmt { color: var(--comment); font-style: italic; }
+    .err { color: var(--red); text-decoration: wavy underline var(--red); }
+    .diag-err { color: var(--red); font-size: 12px; margin-left: 14px; }
+    .diag-warn { color: var(--yellow); font-size: 12px; margin-left: 14px; }
+
+    .lualine {
+      background: var(--bg-dark); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; height: 28px;
+    }
+    .lualine-left, .lualine-right { display: flex; align-items: center; height: 100%; }
+    .mode-badge, .pos-badge {
+      background: var(--blue); color: var(--bg); font-weight: 750; padding: 0 12px; height: 100%;
+      display: flex; align-items: center; letter-spacing: 0.04em;
+    }
+    .branch-seg { background: var(--surface); color: var(--blue); padding: 0 12px; height: 100%; display: flex; align-items: center; }
+    .status-seg { padding: 0 12px; color: var(--fg-dark); display: flex; align-items: center; gap: 10px; }
+
+    .swatch-section { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .swatch-section h2 { font-size: 14px; font-weight: 650; color: var(--fg); margin-bottom: 14px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 10px; }
+    .swatch {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .swatch:hover { border-color: var(--blue); }
+    .chip { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
+    .swatch-name { font-size: 12px; font-weight: 600; color: var(--fg); display: block; }
+    .swatch-hex { font-size: 11.5px; color: var(--fg-dark); display: block; }
+
+    @media (max-width: 960px) {
+      .editor-pane { grid-template-columns: 1fr; }
+      .nvim-body { grid-template-columns: 1fr; }
+      .explorer, .buf-sidebar-title { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="title-group">
+        <h1 id="theme-title">Kuroshio Dark</h1>
+        <p id="theme-desc">Balanced blue-indigo dark and light color scheme inspired by Tokyo Night, Night Owl, and Nord.</p>
+      </div>
+      <div class="switcher" id="preset-buttons">
+        <button class="btn active" data-preset="dark">Kuroshio Dark</button>
+        <button class="btn" data-preset="light">Kuroshio Light</button>
+      </div>
+    </div>
+
+    <div class="nvim-window">
+      <div class="bufferline mono">
+        <div class="buf-sidebar-title">Explorer · kuroshio</div>
+        <div class="buf-tab active"><span class="file-ts">TS</span> theme.ts <span class="buf-dot"></span></div>
+        <div class="buf-tab"><span class="file-nix">Nix</span> flake.nix</div>
+        <div class="buf-tab"><span class="file-lua">Lua</span> palette.lua</div>
+      </div>
+
+      <div class="nvim-body mono">
+        <div class="explorer">
+          <div class="tree-item"><span class="left"><span class="dir-icon">▾</span> kuroshio</span></div>
+          <div class="tree-item indent-1"><span class="left"><span class="dir-icon">▾</span> ports</span><span class="git-m">M</span></div>
+          <div class="tree-item indent-2"><span class="left"><span class="file-nix">•</span> noctalia/Kuroshio.json</span></div>
+          <div class="tree-item indent-2"><span class="left"><span class="file-lua">•</span> neovim/lua/kuroshio/</span></div>
+          <div class="tree-item indent-2 active"><span class="left"><span class="file-ts">•</span> zed/kuroshio.json</span><span class="git-a">A</span></div>
+          <div class="tree-item indent-2"><span class="left"><span class="file-nix">•</span> ghostty/kuroshio-dark</span></div>
+          <div class="tree-item indent-1"><span class="left"><span class="file-nix">•</span> palette.json</span></div>
+          <div class="tree-item indent-1"><span class="left"><span class="file-nix">•</span> flake.nix</span></div>
+          <div class="tree-item indent-1"><span class="left"><span class="file-lua">•</span> README.md</span></div>
+        </div>
+
+        <div class="editor-pane">
+          <div class="code-split">
+            <div class="split-header"><span>src/theme.ts</span><span style="color: var(--teal);">TypeScript</span></div>
+            <div class="line"><span class="gutter"><span class="lnum">1</span></span><span class="code-text"><span class="cmt">// Neutral-cool palette with high readability</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-add">▎</span><span class="lnum">2</span></span><span class="code-text"><span class="kw">export interface</span> <span class="type">ThemeVariant</span> <span class="op">{</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-add">▎</span><span class="lnum">3</span></span><span class="code-text">  <span class="prop">name</span><span class="op">:</span> <span class="type">string</span><span class="op">;</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-add">▎</span><span class="lnum">4</span></span><span class="code-text">  <span class="prop">contrast</span><span class="op">:</span> <span class="type">number</span><span class="op">;</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-add">▎</span><span class="lnum">5</span></span><span class="code-text">  <span class="prop">dark</span><span class="op">:</span> <span class="type">boolean</span><span class="op">;</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">6</span></span><span class="code-text"><span class="op">}</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">7</span></span><span class="code-text"></span></div>
+            <div class="line cursor"><span class="gutter"><span class="sign-chg">▎</span><span class="lnum">8</span></span><span class="code-text"><span class="kw">export function</span> <span class="fn">createTheme</span><span class="op">(</span><span class="prop">dark</span> <span class="op">=</span> <span class="num">true</span><span class="op">):</span> <span class="type">ThemeVariant</span> <span class="op">{</span></span></div>
+            <div class="line selected"><span class="gutter"><span class="lnum">9</span></span><span class="code-text">  <span class="kw">return</span> <span class="op">{</span> <span class="prop">name</span><span class="op">:</span> <span class="str">'kuroshio'</span><span class="op">,</span> <span class="prop">contrast</span><span class="op">:</span> <span class="num">11.7</span><span class="op">,</span> <span class="prop">dark</span> <span class="op">};</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-warn">▲</span><span class="lnum">10</span></span><span class="code-text">  <span class="cmt">// Unreachable demo diagnostic</span><span class="diag-warn">● Warning sample</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-err">✖</span><span class="lnum">11</span></span><span class="code-text">  <span class="kw">const</span> <span class="err">invalid</span> <span class="op">=</span> <span class="num">0xff</span><span class="op">;</span><span class="diag-err">● Error sample</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">12</span></span><span class="code-text"><span class="op">}</span></span></div>
+          </div>
+
+          <div class="code-split">
+            <div class="split-header"><span>flake.nix</span><span style="color: var(--blue);">Nix</span></div>
+            <div class="line"><span class="gutter"><span class="lnum">1</span></span><span class="code-text"><span class="op">{</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">2</span></span><span class="code-text">  <span class="prop">description</span> <span class="op">=</span> <span class="str">"Kuroshio color scheme"</span><span class="op">;</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">3</span></span><span class="code-text">  <span class="prop">inputs</span> <span class="op">= {};</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">4</span></span><span class="code-text">  <span class="prop">outputs</span> <span class="op">= {</span> <span class="prop">self</span> <span class="op">}: {</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">5</span></span><span class="code-text">    <span class="prop">ports</span> <span class="op">= {</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-add">▎</span><span class="lnum">6</span></span><span class="code-text">      <span class="prop">noctalia</span> <span class="op">=</span> <span class="str">./ports/noctalia/Kuroshio.json</span><span class="op">;</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-add">▎</span><span class="lnum">7</span></span><span class="code-text">      <span class="prop">zed</span> <span class="op">=</span> <span class="str">./ports/zed/kuroshio.json</span><span class="op">;</span></span></div>
+            <div class="line"><span class="gutter"><span class="sign-add">▎</span><span class="lnum">8</span></span><span class="code-text">      <span class="prop">neovim</span> <span class="op">=</span> <span class="str">./ports/neovim</span><span class="op">;</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">9</span></span><span class="code-text">    <span class="op">};</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">10</span></span><span class="code-text">  <span class="op">};</span></span></div>
+            <div class="line"><span class="gutter"><span class="lnum">11</span></span><span class="code-text"><span class="op">}</span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lualine mono">
+        <div class="lualine-left">
+          <div class="mode-badge">NORMAL</div>
+          <div class="branch-seg">main</div>
+          <div class="status-seg">
+            <span style="color: var(--git-add);">+12</span>
+            <span style="color: var(--git-change);">~3</span>
+            <span style="color: var(--git-delete);">-1</span>
+            <span style="color: var(--fg);">src/theme.ts</span>
+          </div>
+        </div>
+        <div class="lualine-right">
+          <div class="status-seg">
+            <span style="color: var(--red);">✖ 1</span>
+            <span style="color: var(--yellow);">▲ 1</span>
+            <span style="color: var(--teal);">typescript</span>
+          </div>
+          <div class="pos-badge">8:14</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swatch-section">
+      <h2>Palette Swatches</h2>
+      <div class="swatch-grid" id="swatch-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      dark: {
+        title: "Kuroshio Dark",
+        desc: "Deep blue-indigo ink (#161925) with crisp, restrained accents.",
+        colors: {
+          "--bg": "#161925", "--bg-dark": "#11131e", "--bg-dark1": "#0c0e17",
+          "--surface": "#1d2233", "--bg-highlight": "#252b40", "--selection": "#2c3b5e",
+          "--border": "#313a55", "--border-focus": "#5a8cd9", "--gutter": "#404a69",
+          "--comment": "#5d6a8c", "--fg-dark": "#9ba7c8", "--fg": "#c9d3ee",
+          "--blue": "#77b0ff", "--teal": "#65dec8", "--cyan": "#78d2f2",
+          "--violet": "#b594f6", "--green": "#9ad67d", "--yellow": "#ebbd72",
+          "--orange": "#ed9564", "--red": "#f06f85",
+          "--git-add": "#50ad9b", "--git-change": "#6492d6", "--git-delete": "#bd5d70",
+        },
+      },
+      light: {
+        title: "Kuroshio Light",
+        desc: "Cool overcast mist paper (#eff2f8) with WCAG AA-verified syntax accents.",
+        colors: {
+          "--bg": "#eff2f8", "--bg-dark": "#e3e7f2", "--bg-dark1": "#d8deec",
+          "--surface": "#e6eaf5", "--bg-highlight": "#dfe5f2", "--selection": "#c5d4ee",
+          "--border": "#c6cfe2", "--border-focus": "#245dc2", "--gutter": "#8894b3",
+          "--comment": "#6b7899", "--fg-dark": "#475270", "--fg": "#262e44",
+          "--blue": "#245dc2", "--teal": "#0d7063", "--cyan": "#0c6c8e",
+          "--violet": "#6344bc", "--green": "#306e2d", "--yellow": "#875c0c",
+          "--orange": "#a6481e", "--red": "#b82e47",
+          "--git-add": "#1d7567", "--git-change": "#2c5fb3", "--git-delete": "#a8364c",
+        },
+      },
+    };
+
+    const LABELS = [
+      ["--bg", "bg"], ["--bg-dark", "bg_dark"], ["--surface", "surface"],
+      ["--bg-highlight", "highlight"], ["--selection", "selection"], ["--border", "border"],
+      ["--border-focus", "border_focus"], ["--comment", "comment"], ["--fg-dark", "fg_dark"],
+      ["--fg", "fg"], ["--blue", "blue"], ["--teal", "teal"], ["--cyan", "cyan"],
+      ["--violet", "violet"], ["--green", "green"], ["--yellow", "yellow"],
+      ["--orange", "orange"], ["--red", "red"],
+    ];
+
+    function apply(name) {
+      const p = PRESETS[name];
+      document.getElementById("theme-title").textContent = p.title;
+      document.getElementById("theme-desc").textContent = p.desc;
+      for (const [k, v] of Object.entries(p.colors)) {
+        document.documentElement.style.setProperty(k, v);
+      }
+      const grid = document.getElementById("swatch-grid");
+      grid.innerHTML = "";
+      for (const [k, label] of LABELS) {
+        const el = document.createElement("div");
+        el.className = "swatch";
+        el.innerHTML = `<span class="chip" style="background:${p.colors[k]}"></span><span><span class="swatch-name mono">${label}</span><span class="swatch-hex mono">${p.colors[k]}</span></span>`;
+        el.addEventListener("click", () => navigator.clipboard?.writeText(p.colors[k]));
+        grid.appendChild(el);
+      }
+    }
+
+    document.getElementById("preset-buttons").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-preset]");
+      if (!btn) return;
+      document.querySelectorAll("#preset-buttons .btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      apply(btn.dataset.preset);
+    });
+
+    apply("dark");
+  </script>
+</body>
+</html>

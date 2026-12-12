@@ -1,0 +1,23 @@
+# Kuroshio Light — Ghostty theme
+palette = 0=#262e44
+palette = 1=#b82e47
+palette = 2=#306e2d
+palette = 3=#875c0c
+palette = 4=#245dc2
+palette = 5=#6344bc
+palette = 6=#0c6c8e
+palette = 7=#d8deec
+palette = 8=#6b7899
+palette = 9=#cc3b55
+palette = 10=#3a8237
+palette = 11=#9e6d14
+palette = 12=#316dd6
+palette = 13=#7656d1
+palette = 14=#147fa3
+palette = 15=#eff2f8
+background = #eff2f8
+foreground = #262e44
+cursor-color = #262e44
+cursor-text = #eff2f8
+selection-background = #c5d4ee
+selection-foreground = #262e44
